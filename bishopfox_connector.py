@@ -64,7 +64,10 @@ class BishopFoxConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Status Code: {response.status_code}. Empty response and no information in the header"),
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Status Code: {response.status_code}. Empty response and no information in the header",
+            ),
             None,
         )
 
@@ -96,7 +99,8 @@ class BishopFoxConnector(BaseConnector):
         except Exception as e:
             return RetVal(
                 action_result.set_status(
-                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {self._get_error_message_from_exception(e)}"
+                    phantom.APP_ERROR,
+                    f"Unable to parse JSON response. Error: {self._get_error_message_from_exception(e)}",
                 ),
                 None,
             )
@@ -106,7 +110,9 @@ class BishopFoxConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -173,7 +179,9 @@ class BishopFoxConnector(BaseConnector):
         try:
             r = self._request_session.request(method, url, **kwargs)
         except requests.exceptions.InvalidSchema:
-            error_message = f"Error connecting to server. No connection adapters were found for {url}"
+            error_message = (
+                f"Error connecting to server. No connection adapters were found for {url}"
+            )
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except requests.exceptions.InvalidURL:
             error_message = f"Error connecting to server. Invalid URL {url}"
@@ -183,7 +191,10 @@ class BishopFoxConnector(BaseConnector):
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except Exception as e:
             return RetVal(
-                action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {self._get_error_message_from_exception(e)}"),
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    f"Error Connecting to server. Details: {self._get_error_message_from_exception(e)}",
+                ),
                 resp_json,
             )
 
@@ -208,7 +219,9 @@ class BishopFoxConnector(BaseConnector):
             )
             auth_token = resp.json()["access_token"]
         except Exception as e:
-            self.save_progress(f"Failed to get Bishop Fox auth token: {self._get_error_message_from_exception(e)}")
+            self.save_progress(
+                f"Failed to get Bishop Fox auth token: {self._get_error_message_from_exception(e)}"
+            )
             return RetVal(phantom.APP_ERROR, auth_token)
 
         self.save_progress("Successfully retrieved Bishop Fox auth token")
@@ -300,7 +313,9 @@ class BishopFoxConnector(BaseConnector):
         # response is paginated, so loop to get all findings
         findings = []
         while True:
-            ret_val, response = self._make_rest_call("/findings", action_result, params=params, timeout=10)
+            ret_val, response = self._make_rest_call(
+                "/findings", action_result, params=params, timeout=10
+            )
 
             if phantom.is_fail(ret_val):
                 return RetVal(phantom.APP_ERROR, [])
@@ -314,7 +329,9 @@ class BishopFoxConnector(BaseConnector):
                 findings.extend(self._parse_finding_json(finding))
 
         # filter findings by subject_uid if that parameter was provided, else just return all the findings
-        findings = [f for f in findings if f["subjectUid"] == subject_uid] if subject_uid else findings
+        findings = (
+            [f for f in findings if f["subjectUid"] == subject_uid] if subject_uid else findings
+        )
         return RetVal(phantom.APP_SUCCESS, findings)
 
     def _handle_test_connectivity(self, param):
