@@ -7,7 +7,7 @@
     "product_name": "CAST",
     "logo": "logo_bishopfox.svg",
     "logo_dark": "logo_bishopfox_dark.svg",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
     "license": "Copyright (c) 2021-2026 Splunk Inc.",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-08-04T00:09:07.608788Z",
     "package_name": "phantom_bishopfox",
     "main_module": "bishopfox_connector.py",
-    "min_phantom_version": "5.4.0",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": false,
     "app_wizard_version": "1.0.0",
     "configuration": {

@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 1.1.3 <br>
 Product Vendor: Bishop Fox <br>
 Product Name: CAST <br>
-Minimum Product Version: 5.4.0
+Minimum Product Version: 7.0.0
 
 This app works with the Bishop Fox Continuous Attack Surface Testing (CAST) API to ingest and manage CAST findings
 
